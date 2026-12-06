@@ -31,7 +31,7 @@ Turn the harness from the article ("The AI coding harness I reuse on every proje
 - [ ] GitHub social preview must be uploaded by hand after the push (`assets/social-preview.png`).
 - [ ] npm publish needs the author's `npm login`. Until then, only `npx github:Mehedi-Hasan-Abir/ai-coding-harness-kit` works.
 - [ ] A demo GIF for the README (`init` → agent resumes from SESSION.md) would help adoption.
-- [ ] CI has not run yet (repo not pushed).
+- [x] ~~CI has not run yet~~. 9/9 green on 2026-12-06, after the author cleared a stale GitHub billing lock that had blocked Actions account-wide since at least 2026-12-03.
 
 ## Verification
 

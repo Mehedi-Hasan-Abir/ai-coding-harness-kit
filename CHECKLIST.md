@@ -12,7 +12,7 @@ AI Coding Harness Kit (ai-coding-harness-kit) v0.1.0 is public and installable i
 - [x] `doctor` and `archive` work. Tests pass, including stale-commit detection.
 - [x] Claude Code plugin manifest is valid. `claude plugin validate .` passed (2026-12-06).
 - [x] install.sh and install.ps1 work, and fail safely. Smoke-tested both (2026-12-06).
-- [ ] CI is green on Ubuntu, macOS, and Windows. Needs the push.
+- [x] CI is green on Ubuntu, macOS, and Windows. — 9/9 jobs passed after the GitHub billing lock was cleared (2026-12-06).
 - [ ] Public GitHub repo with description, topics, and the README rendering correctly.
 - [~] `npx ai-coding-harness-kit init` works from npm. Blocked: the author must run `npm login`.
 - [ ] Plugin installs from the marketplace in a clean Claude Code session (`/plugin marketplace add Mehedi-Hasan-Abir/ai-coding-harness-kit`).
