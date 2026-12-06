@@ -244,6 +244,7 @@ I came to this setup after years of building AI-native software and using it wit
 
 - 📝 [The AI coding harness I reuse on every project: 4 files + skills](https://pub.towardsai.net/the-ai-coding-harness-i-reuse-on-every-project-4-files-skills-936cdd492c3e) (Towards AI)
 - 🌐 [AI Coding Harness: 4 Files That Give Claude Code and OpenCode Memory](https://mhabir.dev/blog/ai-coding-harness/) (mhabir.dev)
+- 🧩 [AI Coding Harness Kit case study](https://mhabir.dev/projects/ai-coding-harness-kit/) (how and why it's built this way)
 
 This repo uses the kit on itself. Its own [AGENTS.md](AGENTS.md), [SESSION.md](SESSION.md) and [CHECKLIST.md](CHECKLIST.md) are live examples.
 
