@@ -13,7 +13,6 @@ Works with <b>Claude Code</b>, <b>Codex</b>, <b>Cursor</b>, <b>Windsurf</b>, <b>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/ai-coding-harness-kit"><img src="https://img.shields.io/npm/v/ai-coding-harness-kit?color=f5a524&label=npm" alt="npm version"></a>
-  <a href="https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/actions/workflows/test.yml"><img src="https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/actions/workflows/test.yml/badge.svg" alt="tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/MCP-server-2ea8a0" alt="MCP server">
 </p>
