@@ -1,0 +1,13 @@
+{
+  "name": "harness-kit",
+  "version": "0.1.0",
+  "description": "Skills to set up, log, verify, hand off and resume work with the four-file harness (AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md).",
+  "author": {
+    "name": "Mehedi Hasan Abir",
+    "url": "https://mhabir.dev"
+  },
+  "homepage": "https://github.com/Mehedi-Hasan-Abir/harness-kit",
+  "repository": "https://github.com/Mehedi-Hasan-Abir/harness-kit",
+  "license": "MIT",
+  "keywords": ["harness", "agents-md", "session", "handoff", "memory", "workflow"]
+}

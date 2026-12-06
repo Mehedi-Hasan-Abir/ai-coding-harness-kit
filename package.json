@@ -1,0 +1,44 @@
+{
+  "name": "harness-kit",
+  "version": "0.1.0",
+  "description": "Four Markdown files that give Claude Code, Codex and OpenCode memory between sessions: AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md.",
+  "type": "module",
+  "bin": {
+    "harness-kit": "bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "skills",
+    "prompts"
+  ],
+  "scripts": {
+    "test": "node --test test/cli.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "claude-code",
+    "codex",
+    "opencode",
+    "agents-md",
+    "coding-agent",
+    "harness",
+    "context-engineering",
+    "agent-memory",
+    "skills"
+  ],
+  "author": "Mehedi Hasan Abir (https://mhabir.dev)",
+  "license": "MIT",
+  "homepage": "https://github.com/Mehedi-Hasan-Abir/harness-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mehedi-Hasan-Abir/harness-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mehedi-Hasan-Abir/harness-kit/issues"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "harness-kit",
+  "owner": {
+    "name": "Mehedi Hasan Abir",
+    "url": "https://mhabir.dev"
+  },
+  "metadata": {
+    "description": "The four-file AI coding harness: memory between sessions for Claude Code, Codex and OpenCode."
+  },
+  "plugins": [
+    {
+      "name": "harness-kit",
+      "source": "./",
+      "description": "Skills to set up, log, verify, hand off and resume work with AGENTS.md, SESSION.md, CHECKLIST.md and HANDOFF.md.",
+      "category": "productivity"
+    }
+  ]
+}
