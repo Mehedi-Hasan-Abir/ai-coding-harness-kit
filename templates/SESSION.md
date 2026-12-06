@@ -3,7 +3,7 @@
 <!-- The project's working memory. Any agent reads this first and updates it after
      every meaningful change or investigation. Keep "Current objective" and
      "Next action" easy to find; archive old entries when the log grows
-     (`npx harness-kit archive`). -->
+     (`npx ai-coding-harness-kit archive`). -->
 
 Started: {{DATE}}
 

@@ -1,61 +1,83 @@
-# harness-kit
+<p align="center">
+  <img src="assets/banner.png" alt="AI Coding Harness Kit: AGENTS.md, SESSION.md, CHECKLIST.md and HANDOFF.md give Claude Code, Codex and OpenCode persistent memory between sessions" width="100%">
+</p>
 
-**Four Markdown files that give Claude Code, Codex and OpenCode memory between sessions.**
+<h1 align="center">AI Coding Harness Kit</h1>
+
+<p align="center"><b>Build once. Remember everything. Ship consistently.</b></p>
+
+<p align="center">
+A portable toolkit for persistent AI coding context, reusable skills, project workflows, and cross-session continuity.<br>
+Works with <b>Claude Code</b>, <b>Codex</b>, <b>OpenCode</b>, and any agent that reads <code>AGENTS.md</code>.
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/ai-coding-harness-kit"><img src="https://img.shields.io/npm/v/ai-coding-harness-kit?color=f5a524&label=npm" alt="npm version"></a>
+  <a href="https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/actions/workflows/test.yml"><img src="https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-2ea8a0" alt="Works with Claude Code, Codex, OpenCode">
+</p>
 
 ```bash
-npx harness-kit init
+npx ai-coding-harness-kit init
 ```
+
+---
+
+## Why AI coding agents forget, and the fix
 
 You spend an hour with a coding agent. It fixes the bug, finds the real cause of the failing test, and makes three decisions with you. The next morning a new session knows none of it. It repeats the same dead end, undoes yesterday's decision, and you explain the project again from scratch.
 
-The model isn't the problem. The agent has nowhere to keep its work. **harness-kit gives it one place to keep it: four plain files in your repo that every agent reads and updates.**
+The model isn't the problem. **The agent has nowhere to keep its work.**
+
+An **AI coding harness** is the instructions, memory and skills wrapped around the model so its work survives between sessions. This kit is one, made from four plain Markdown files that live in your repo. Every agent reads and updates them.
 
 | File | What it holds | Updated |
 | --- | --- | --- |
-| [`AGENTS.md`](templates/AGENTS.md) | How to work here: project, code map, commands, conventions, and the workflow loop below | Rarely |
+| [`AGENTS.md`](templates/AGENTS.md) | How to work here: project, code map, commands, conventions, and the workflow loop | Rarely |
 | [`SESSION.md`](templates/SESSION.md) | Working memory: objective, changes, findings, failed attempts, issues, verification, next action | After every meaningful step |
 | [`CHECKLIST.md`](templates/CHECKLIST.md) | What "done" means. An item is ticked only with evidence | Per deliverable |
 | [`HANDOFF.md`](templates/HANDOFF.md) | A five-minute starting point for the next agent, reviewer, or you in two months | When transferring work |
 
 The most important one is **SESSION.md**.
 
-## Where it helps
+## What it's for
 
-- **Coming back after months.** Open the repo and say *"read SESSION.md and continue"*. You get the objective, the decisions, what was tried and failed, and the next step.
-- **Several agents on one project.** Claude Code writes, Codex reviews, OpenCode takes over a refactor. They all read and write the same files, so nobody repeats work or overwrites someone else's decisions.
-- **"Is it done?"** CHECKLIST.md only counts verified behavior, so "I created the component" doesn't pass for "the upload flow works".
-- **Handing off** to a teammate, a reviewer, or a different tool.
+- **Resume a project after months.** Open the repo and say *"read SESSION.md and continue"*. You get the objective, the decisions, what was tried and failed, and the next step.
+- **Run several AI agents on one project.** Claude Code writes, Codex reviews, OpenCode takes over a refactor. They all share one record, so no work is repeated and no decision is overwritten.
+- **Ship consistently.** CHECKLIST.md only counts verified behavior, so "I created the component" doesn't pass for "the upload flow works".
+- **Hand off cleanly** to a teammate, a reviewer, or a different tool.
+- **Reuse your setup on every project.** Same structure, fresh state.
 
-## Install
+## Quick start
 
-Pick one. All of them only add files and never overwrite your work.
+All install options only add files and never overwrite your work.
 
 **npx (recommended).** Adds the four files, a `CLAUDE.md` that imports `AGENTS.md`, and the skills:
 
 ```bash
-npx harness-kit init                       # all agents
-npx harness-kit init --agents=codex,opencode
-npx github:Mehedi-Hasan-Abir/harness-kit init   # straight from GitHub
+npx ai-coding-harness-kit init                         # Claude Code + Codex + OpenCode
+npx ai-coding-harness-kit init --agents=codex,opencode # pick your tools
 ```
 
-**Claude Code plugin.** Installs the skills globally, in every project:
+**Claude Code plugin.** Installs the skills in every project:
 
 ```text
-/plugin marketplace add Mehedi-Hasan-Abir/harness-kit
-/plugin install harness-kit@harness-kit
+/plugin marketplace add Mehedi-Hasan-Abir/ai-coding-harness-kit
+/plugin install harness-kit@ai-coding-harness-kit
 ```
 
 **No Node.js.** Adds only the four files and CLAUDE.md:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Mehedi-Hasan-Abir/harness-kit/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/main/install.sh | sh
 ```
 
 ```powershell
-irm https://raw.githubusercontent.com/Mehedi-Hasan-Abir/harness-kit/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/main/install.ps1 | iex
 ```
 
-**Manually.** Copy the files from [`templates/`](templates) into your repo root.
+**Manually.** Copy [`templates/`](templates) into your repo root.
 
 Then ask your agent:
 
@@ -63,9 +85,9 @@ Then ask your agent:
 
 Commit the files. They are the project's memory.
 
-## The loop
+## How the harness works
 
-Every agent follows this in every session. It is written into `AGENTS.md`, so you don't have to repeat it.
+Every agent follows this loop in every session. It is written into `AGENTS.md`, so you never repeat it.
 
 ```
  ┌─ start ──────────────────────────────────────────────────────────┐
@@ -88,20 +110,20 @@ Every agent follows this in every session. It is written into `AGENTS.md`, so yo
  └──────────────────────────────────────────────────────────────────┘
 ```
 
-See a filled-in example in [`examples/document-mvp/`](examples/document-mvp).
+See a filled-in example in [`examples/document-mvp/`](examples/document-mvp): an invoice MVP built by Claude Code and Codex taking turns.
 
-## Works with
+## Works with Claude Code, Codex, OpenCode and more
 
-| | Reads `AGENTS.md` | Skills folder |
+| Agent | Reads `AGENTS.md` | Skills folder |
 | --- | --- | --- |
-| **Codex** | natively | `.agents/skills/` |
+| **Codex** (OpenAI) | natively | `.agents/skills/` |
 | **OpenCode** | natively | `.agents/skills/`, `.claude/skills/` |
-| **Claude Code** | through `CLAUDE.md` → `@AGENTS.md` (created by `init`) | `.claude/skills/` or the plugin |
-| Cursor, Gemini CLI, Aider, others | most read `AGENTS.md`. Check your tool's docs | copy `skills/` where your tool looks |
+| **Claude Code** (Anthropic) | through `CLAUDE.md` → `@AGENTS.md` (created by `init`) | `.claude/skills/` or the plugin |
+| Cursor, Gemini CLI, Aider, Windsurf | most read `AGENTS.md`. Check your tool's docs | copy `skills/` where your tool looks |
 
 SESSION, CHECKLIST and HANDOFF are ordinary Markdown files. Any agent that can read a file can use them. Tool support changes quickly, so confirm which instruction file your agent actually loads.
 
-## Skills
+## Reusable skills
 
 The files hold the state. The skills hold the procedures. They follow the open Agent Skills format (`SKILL.md`).
 
@@ -113,28 +135,33 @@ The files hold the state. The skills hold the procedures. They follow the open A
 | [`harness-handoff`](skills/harness-handoff/SKILL.md) | Ending a session, switching agents, asking for review |
 | [`harness-resume`](skills/harness-resume/SKILL.md) | Coming back after a break. Rebuilds context from the files and git, finds drift, reports before acting |
 
-Copy-paste prompts for each moment, including switching between Claude Code, Codex and OpenCode, are in [`prompts/`](prompts). The [MVP kickoff prompt](prompts/mvp-kickoff.md) starts a build and sets up the harness in one message.
+## Project workflows and prompts
+
+Copy-paste prompts for each moment are in [`prompts/`](prompts):
+
+- [MVP kickoff](prompts/mvp-kickoff.md): one prompt that starts the build and sets up the harness
+- [Resume after a break, switch agents, run agents in parallel, verify before "done"](prompts/resume-and-switch.md)
 
 ## CLI
 
 ```text
-npx harness-kit init [dir]      add the harness (safe: appends or skips, never clobbers)
-  --agents=claude,codex,opencode   which tools to wire up (default: all)
-  --no-skills                      files only
-  --no-claude-md                   don't create or patch CLAUDE.md
-  --force                          replace harness files; old copies go to .harness/backup/
-  --dry-run                        show what would happen
+npx ai-coding-harness-kit init [dir]      add the harness (safe: appends or skips, never clobbers)
+  --agents=claude,codex,opencode             which tools to wire up (default: all)
+  --no-skills                                files only
+  --no-claude-md                             don't create or patch CLAUDE.md
+  --force                                    replace harness files; old copies go to .harness/backup/
+  --dry-run                                  show what would happen
 
-npx harness-kit doctor [dir]    missing files, template placeholders, missing sections,
-                                commits made since SESSION.md was last updated
+npx ai-coding-harness-kit doctor [dir]    missing files, template placeholders, missing sections,
+                                          commits made since SESSION.md was last updated
 
-npx harness-kit archive [dir]   move old SESSION.md entries to .harness/archive/,
-                                keeping objective, open issues and next action
+npx ai-coding-harness-kit archive [dir]   move old SESSION.md entries to .harness/archive/,
+                                          keeping objective, open issues and next action
 ```
 
-If `init` finds an existing `AGENTS.md`, it appends the workflow section and leaves the rest of your file alone. If it finds an existing `CLAUDE.md`, it appends one line, `@AGENTS.md`.
+If you install it globally (`npm i -g ai-coding-harness-kit`), the short command is `harness-kit`. When `init` finds an existing `AGENTS.md`, it appends the workflow section and leaves the rest of your file alone. When it finds an existing `CLAUDE.md`, it appends one line, `@AGENTS.md`.
 
-## Add skill packs for the project in front of you
+## Recommended skill packs by project type
 
 The four files are the foundation. Add other packs when the work calls for them:
 
@@ -150,27 +177,41 @@ The four files are the foundation. Add other packs when the work calls for them:
 
 ## FAQ
 
-**Doesn't my tool already have memory?** Built-in memory is tied to one tool, one machine, and often one user. These files live in the repo. They are versioned with git, reviewed in PRs, and readable by every agent and every human.
+### How do I give Claude Code memory between sessions?
+Run `npx ai-coding-harness-kit init`. Claude Code loads `CLAUDE.md`, which imports `AGENTS.md`. That file tells the agent to read `SESSION.md` at the start of every session and update it as it works. Start new sessions with *"read SESSION.md and continue"*.
 
-**Should I commit them?** Yes. Keep secrets out: name the environment variable, never its value.
+### Does this work for Codex and OpenCode too?
+Yes. Both read `AGENTS.md` natively, and the skills install to `.agents/skills/`. The same files serve every agent, so you can switch tools in the middle of a project.
 
-**SESSION.md is getting long.** Run `npx harness-kit archive`. Old entries move to `.harness/archive/`, and the objective, open issues and next action stay.
+### How do I use multiple AI coding agents on one project?
+Give each agent a separate task. Every agent logs its work to `SESSION.md` with its name, and uses `HANDOFF.md` when it passes work on. See the [parallel-agents prompt](prompts/resume-and-switch.md#several-agents-on-one-project-at-the-same-time).
 
-**New project?** Reuse the structure, not the state. Run `init` in the new repo. Old SESSION entries should never become a new project's context.
+### What is the difference between AGENTS.md and SESSION.md?
+`AGENTS.md` holds durable facts: how to build, test and work in the repo. `SESSION.md` holds changing state: what happened, what was learned, and what comes next.
 
-**Is this a framework?** No. It is four Markdown files and a few skills. Delete it any time and you keep useful documentation.
+### Doesn't my tool already have memory?
+Built-in memory is tied to one tool, one machine, and often one user. These files live in the repo. They are versioned with git, reviewed in PRs, and readable by every agent and every human.
+
+### Should I commit the files?
+Yes. Keep secrets out: name the environment variable, never its value.
+
+### SESSION.md is getting long. What now?
+Run `npx ai-coding-harness-kit archive`. Old entries move to `.harness/archive/`, and the objective, open issues and next action stay.
+
+### Is this a framework?
+No. It is four Markdown files, five skills and a small CLI with no dependencies. Delete it any time and you keep useful documentation.
 
 ## Background
 
 I came to this setup after years of building AI-native software and using it with frontier models every day. The full story, with the reasoning behind each file:
 
 - 📝 [The AI coding harness I reuse on every project: 4 files + skills](https://pub.towardsai.net/the-ai-coding-harness-i-reuse-on-every-project-4-files-skills-936cdd492c3e) (Towards AI)
-- 🌐 [Same article on mhabir.dev](https://mhabir.dev/blog/ai-coding-harness/)
+- 🌐 [AI Coding Harness: 4 Files That Give Claude Code and OpenCode Memory](https://mhabir.dev/blog/ai-coding-harness/) (mhabir.dev)
 
-This repo uses harness-kit on itself. Its own [AGENTS.md](AGENTS.md), [SESSION.md](SESSION.md) and [CHECKLIST.md](CHECKLIST.md) are live examples.
+This repo uses the kit on itself. Its own [AGENTS.md](AGENTS.md), [SESSION.md](SESSION.md) and [CHECKLIST.md](CHECKLIST.md) are live examples.
 
-If harness-kit saves you a re-explanation, a ⭐ helps others find it. Issues and PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+If the AI Coding Harness Kit saves you a re-explanation, a ⭐ helps other developers find it. Issues and PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE) © Mehedi Hasan Abir
+[MIT](LICENSE) © [Mehedi Hasan Abir](https://mhabir.dev)

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// harness-kit: four Markdown files that give coding agents memory between sessions.
+// AI Coding Harness Kit: build once, remember everything, ship consistently.
 // Zero dependencies. Never overwrites your work without a backup.
 
 import fs from "node:fs";
@@ -28,11 +28,11 @@ const SESSION_SECTIONS = [
 ];
 const CARRY_OVER = new Set(["Current objective", "Issues and review list", "Next action"]);
 
-const HELP = `harness-kit v${PKG.version}
-Four Markdown files that give Claude Code, Codex and OpenCode memory between sessions.
+const HELP = `AI Coding Harness Kit v${PKG.version}: build once, remember everything, ship consistently.
+Persistent context for Claude Code, Codex and OpenCode in four Markdown files.
 
 Usage
-  npx harness-kit <command> [dir] [options]
+  npx ai-coding-harness-kit <command> [dir] [options]
 
 Commands
   init      Add AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md (+ CLAUDE.md, skills)
@@ -240,7 +240,7 @@ function doctor(root) {
 
   for (const name of CORE) {
     const file = path.join(root, name);
-    if (!exists(file)) fail(`${name} missing (run: npx harness-kit init)`);
+    if (!exists(file)) fail(`${name} missing (run: npx ai-coding-harness-kit init)`);
     else if (read(file).trim().length === 0) fail(`${name} is empty`);
     else ok(`${name}`);
   }
@@ -267,7 +267,7 @@ function doctor(root) {
     if (missing.length) warn(`SESSION.md is missing sections: ${missing.join(", ")}`);
     if (s.includes("The outcome we are working toward now.")) warn("SESSION.md objective is still the template placeholder");
     const lines = s.split("\n").length;
-    if (lines > 400) warn(`SESSION.md is ${lines} lines, so consider: npx harness-kit archive`);
+    if (lines > 400) warn(`SESSION.md is ${lines} lines, so consider: npx ai-coding-harness-kit archive`);
 
     if (git(root, ["rev-parse", "--is-inside-work-tree"]) === "true") {
       const last = git(root, ["log", "-1", "--format=%H", "--", "SESSION.md"]);
@@ -300,7 +300,7 @@ function archive(root, flags) {
   const dryRun = Boolean(flags["dry-run"]);
   const sessionFile = path.join(root, "SESSION.md");
   if (!exists(sessionFile)) {
-    console.error(red("SESSION.md not found. Run: npx harness-kit init"));
+    console.error(red("SESSION.md not found. Run: npx ai-coding-harness-kit init"));
     return 1;
   }
   const original = read(sessionFile);

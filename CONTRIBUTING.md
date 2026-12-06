@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. harness-kit stays small on purpose: four files, a few skills, and a zero-dependency CLI.
+Thanks for helping. The AI Coding Harness Kit stays small on purpose: four files, a few skills, and a zero-dependency CLI.
 
 **Most wanted**
 

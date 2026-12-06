@@ -17,7 +17,7 @@ Give the project a place to keep its work: four plain Markdown files at the repo
 ## Procedure
 
 1. **Inspect first.** Read the README, the package or build manifests, the CI config, and the top-level folders. List the existing instruction files (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `CONTRIBUTING.md`, ...). Preserve existing instructions and work. Never overwrite them.
-2. **Create missing files.** If the CLI is available, run `npx harness-kit init --no-skills`. Otherwise create the files using the structure below.
+2. **Create missing files.** If the CLI is available, run `npx ai-coding-harness-kit init --no-skills`. Otherwise create the files using the structure below.
 3. **Fill AGENTS.md from evidence, not guesses.** Fill in the real commands (install, run, test, lint, build) from the manifests and CI. Write a short code map of the real folders and the boundaries between them. Keep the "Harness workflow" section. If AGENTS.md already existed, append that section rather than rewriting the file.
 4. **Wire up Claude Code.** If the project uses Claude Code, `CLAUDE.md` must contain a line `@AGENTS.md` so both tools share one set of instructions. Append it to an existing CLAUDE.md. Do not replace that file.
 5. **Seed SESSION.md.** Set "Current objective" from the user's request. Add a first dated entry under Changes, "Harness set up", and list any facts you inferred but could not confirm.

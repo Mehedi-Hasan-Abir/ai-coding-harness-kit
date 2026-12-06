@@ -18,4 +18,4 @@ See SESSION.md › Issues: plugin icon, npm login, demo GIF, CI not yet run.
 
 ## Next action
 
-`git init`, commit, `gh repo create Mehedi-Hasan-Abir/harness-kit --public --source . --push`. Wait for CI to pass, then `npm publish`. Check with `npx harness-kit@latest init` in an empty folder.
+`git init`, commit, `gh repo create Mehedi-Hasan-Abir/ai-coding-harness-kit --public --source . --push`. Wait for CI to pass, then `npm publish`. Check with `npx ai-coding-harness-kit@latest init` in an empty folder.

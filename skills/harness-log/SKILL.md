@@ -47,5 +47,5 @@ Useful:
 - Append. Never delete or rewrite another agent's entries. Mark issues resolved instead of removing them.
 - Report only what you observed. A check you did not run is written as "not run".
 - Keep entries short: link to files and commits rather than pasting large diffs or logs.
-- When SESSION.md passes about 300 to 400 lines, archive older entries (`npx harness-kit archive`, or move them to `.harness/archive/` by hand), keeping the objective, open issues, and next action.
+- When SESSION.md passes about 300 to 400 lines, archive older entries (`npx ai-coding-harness-kit archive`, or move them to `.harness/archive/` by hand), keeping the objective, open issues, and next action.
 - Durable facts, such as a new command or a convention, also belong in AGENTS.md.

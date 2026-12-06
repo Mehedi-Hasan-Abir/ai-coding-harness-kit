@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Coding Harness Kit icon</title>
+<style>
+  * { margin: 0; padding: 0; }
+  html, body { width: 512px; height: 512px; overflow: hidden; background: #0b0f14; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="70%" cy="25%" r="75%">
+      <stop offset="0" stop-color="#f5a524" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#f5a524" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#0b0f14"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <!-- four stacked files; the second (SESSION.md) is the memory -->
+  <g stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="#121821">
+    <rect x="104" y="92"  width="248" height="64" rx="16" stroke="#3a4a5e"/>
+    <rect x="104" y="180" width="248" height="64" rx="16" stroke="#f5a524"/>
+    <rect x="104" y="268" width="248" height="64" rx="16" stroke="#3a4a5e"/>
+    <rect x="104" y="356" width="248" height="64" rx="16" stroke="#3a4a5e"/>
+  </g>
+  <g fill="#8b98a9">
+    <rect x="136" y="118" width="120" height="12" rx="6"/>
+    <rect x="136" y="294" width="96"  height="12" rx="6"/>
+    <rect x="136" y="382" width="140" height="12" rx="6"/>
+  </g>
+  <rect x="136" y="206" width="150" height="12" rx="6" fill="#f5a524"/>
+  <!-- the harness: a loop that carries state from the last file back to the first -->
+  <path d="M 374 388 C 446 388 446 124 374 124" fill="none" stroke="#2ea8a0" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 394 104 L 372 124 L 394 144" fill="none" stroke="#2ea8a0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</body>
+</html>

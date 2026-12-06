@@ -4,7 +4,7 @@ This repository uses its own harness.
 
 ## Project
 
-harness-kit is a set of four Markdown files (AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md) plus skills and a zero-dependency CLI. Together they give coding agents memory between sessions. It is distributed through npm (`npx harness-kit`), as a Claude Code plugin, and through curl/irm installers. Stage: 0.1.0, before the public launch.
+The AI Coding Harness Kit (repo and npm: `ai-coding-harness-kit`, CLI alias `harness-kit`) is a set of four Markdown files (AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md) plus skills and a zero-dependency CLI. Together they give coding agents memory between sessions. It is distributed through npm (`npx ai-coding-harness-kit`), as a Claude Code plugin, and through curl/irm installers. Stage: 0.1.0, before the public launch.
 
 ## Code map
 

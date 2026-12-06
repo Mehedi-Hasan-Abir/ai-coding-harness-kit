@@ -1,17 +1,17 @@
 {
-  "name": "harness-kit",
+  "name": "ai-coding-harness-kit",
   "owner": {
     "name": "Mehedi Hasan Abir",
     "url": "https://mhabir.dev"
   },
   "metadata": {
-    "description": "The four-file AI coding harness: memory between sessions for Claude Code, Codex and OpenCode."
+    "description": "AI Coding Harness Kit. Build once. Remember everything. Ship consistently. Persistent AI coding context for Claude Code, Codex and OpenCode."
   },
   "plugins": [
     {
       "name": "harness-kit",
       "source": "./",
-      "description": "Skills to set up, log, verify, hand off and resume work with AGENTS.md, SESSION.md, CHECKLIST.md and HANDOFF.md.",
+      "description": "AI Coding Harness Kit: skills to set up, log, verify, hand off and resume work with AGENTS.md, SESSION.md, CHECKLIST.md and HANDOFF.md, for persistent context across sessions and agents.",
       "category": "productivity"
     }
   ]

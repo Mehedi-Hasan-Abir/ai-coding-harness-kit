@@ -1,9 +1,10 @@
 {
-  "name": "harness-kit",
+  "name": "ai-coding-harness-kit",
   "version": "0.1.0",
-  "description": "Four Markdown files that give Claude Code, Codex and OpenCode memory between sessions: AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md.",
+  "description": "AI Coding Harness Kit: build once, remember everything, ship consistently. A portable toolkit for persistent AI coding context, reusable skills, project workflows and cross-session continuity for Claude Code, Codex and OpenCode (AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md).",
   "type": "module",
   "bin": {
+    "ai-coding-harness-kit": "bin/cli.mjs",
     "harness-kit": "bin/cli.mjs"
   },
   "files": [
@@ -19,26 +20,35 @@
     "node": ">=18.17"
   },
   "keywords": [
-    "ai",
-    "agents",
+    "ai-coding",
+    "ai-coding-harness",
+    "harness",
     "claude-code",
     "codex",
     "opencode",
     "agents-md",
+    "claude-md",
+    "ai-agents",
     "coding-agent",
-    "harness",
-    "context-engineering",
     "agent-memory",
-    "skills"
+    "persistent-context",
+    "context-engineering",
+    "agent-skills",
+    "skills",
+    "session-memory",
+    "handoff",
+    "developer-tools",
+    "llm",
+    "cli"
   ],
   "author": "Mehedi Hasan Abir (https://mhabir.dev)",
   "license": "MIT",
-  "homepage": "https://github.com/Mehedi-Hasan-Abir/harness-kit#readme",
+  "homepage": "https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mehedi-Hasan-Abir/harness-kit.git"
+    "url": "git+https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit.git"
   },
   "bugs": {
-    "url": "https://github.com/Mehedi-Hasan-Abir/harness-kit/issues"
+    "url": "https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/issues"
   }
 }
