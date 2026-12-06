@@ -8,14 +8,20 @@
 
 <p align="center">
 A portable toolkit for persistent AI coding context, reusable skills, project workflows, and cross-session continuity.<br>
-Works with <b>Claude Code</b>, <b>Codex</b>, <b>OpenCode</b>, and any agent that reads <code>AGENTS.md</code>.
+Works with <b>Claude Code</b>, <b>Codex</b>, <b>Cursor</b>, <b>Windsurf</b>, <b>Antigravity</b>, <b>GitHub Copilot</b>, <b>Gemini CLI</b>, <b>OpenCode</b>, and any MCP client.
 </p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/ai-coding-harness-kit"><img src="https://img.shields.io/npm/v/ai-coding-harness-kit?color=f5a524&label=npm" alt="npm version"></a>
   <a href="https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/actions/workflows/test.yml"><img src="https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit/actions/workflows/test.yml/badge.svg" alt="tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20OpenCode-2ea8a0" alt="Works with Claude Code, Codex, OpenCode">
+  <img src="https://img.shields.io/badge/MCP-server-2ea8a0" alt="MCP server">
+</p>
+
+<p align="center">
+  <a href="https://cursor.com/en/install-mcp?name=harness&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFpLWNvZGluZy1oYXJuZXNzLWtpdCIsIm1jcCJdfQ=="><img src="https://img.shields.io/badge/Cursor-Add%20MCP-111111?logo=cursor" alt="Add to Cursor"></a>
+  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=harness&config=%7B%22name%22%3A%22harness%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22ai-coding-harness-kit%22%2C%22mcp%22%5D%7D"><img src="https://img.shields.io/badge/VS%20Code-Install%20MCP-0098FF?logo=visualstudiocode" alt="Install in VS Code"></a>
+  <a href="docs/INTEGRATIONS.md"><img src="https://img.shields.io/badge/Windsurf%20%C2%B7%20Antigravity%20%C2%B7%20Gemini%20%C2%B7%20Codex-setup-f5a524" alt="Setup for Windsurf, Antigravity, Gemini CLI, Codex"></a>
 </p>
 
 ```bash
@@ -36,7 +42,7 @@ An **AI coding harness** is the instructions, memory and skills wrapped around t
 | --- | --- | --- |
 | [`AGENTS.md`](templates/AGENTS.md) | How to work here: project, code map, commands, conventions, and the workflow loop | Rarely |
 | [`SESSION.md`](templates/SESSION.md) | Working memory: objective, changes, findings, failed attempts, issues, verification, next action | After every meaningful step |
-| [`CHECKLIST.md`](templates/CHECKLIST.md) | What "done" means. An item is ticked only with evidence | Per deliverable |
+| [`CHECKLIST.md`](templates/CHECKLIST.md) | Your deliverables or task list. Agents copy a summarized version of their own to-do list here, and an item is ticked only with evidence | Per deliverable or plan |
 | [`HANDOFF.md`](templates/HANDOFF.md) | A five-minute starting point for the next agent, reviewer, or you in two months | When transferring work |
 
 The most important one is **SESSION.md**.
@@ -58,6 +64,18 @@ All install options only add files and never overwrite your work.
 ```bash
 npx ai-coding-harness-kit init                         # Claude Code + Codex + OpenCode
 npx ai-coding-harness-kit init --agents=codex,opencode # pick your tools
+```
+
+**MCP server (Cursor, Windsurf, Antigravity, VS Code, Claude, Codex, any MCP client).** Gives the agent tools to read and update the harness (`harness_status`, `harness_log`, `harness_set_next`, `harness_handoff`, ...):
+
+```json
+{ "mcpServers": { "harness": { "command": "npx", "args": ["-y", "ai-coding-harness-kit", "mcp"] } } }
+```
+
+**Gemini CLI extension.** Bundles the MCP server, the skills and the context:
+
+```bash
+gemini extensions install https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit
 ```
 
 **Claude Code plugin.** Installs the skills in every project:
@@ -112,16 +130,23 @@ Every agent follows this loop in every session. It is written into `AGENTS.md`, 
 
 See a filled-in example in [`examples/document-mvp/`](examples/document-mvp): an invoice MVP built by Claude Code and Codex taking turns.
 
-## Works with Claude Code, Codex, OpenCode and more
+## Works with Claude Code, Codex, Cursor, Windsurf, Antigravity, Copilot, Gemini CLI and OpenCode
 
-| Agent | Reads `AGENTS.md` | Skills folder |
-| --- | --- | --- |
-| **Codex** (OpenAI) | natively | `.agents/skills/` |
-| **OpenCode** | natively | `.agents/skills/`, `.claude/skills/` |
-| **Claude Code** (Anthropic) | through `CLAUDE.md` → `@AGENTS.md` (created by `init`) | `.claude/skills/` or the plugin |
-| Cursor, Gemini CLI, Aider, Windsurf | most read `AGENTS.md`. Check your tool's docs | copy `skills/` where your tool looks |
+| Tool | Reads `AGENTS.md` | Skills folder used by `init` | MCP |
+| --- | --- | --- | --- |
+| **Claude Code** | via `CLAUDE.md` → `@AGENTS.md` | `.claude/skills/` or the plugin | ✓ |
+| **Codex** | natively | `.agents/skills/` | ✓ |
+| **Cursor** | natively | `.agents/skills/` | ✓ one-click |
+| **Windsurf** | natively | `.windsurf/skills/` | ✓ |
+| **Google Antigravity** | natively | `.agents/skills/` | ✓ |
+| **GitHub Copilot** | natively | `.agents/skills/` | ✓ one-click |
+| **Gemini CLI** | via `GEMINI.md` → `@AGENTS.md`, or the extension | extension or `.agents/skills/` | ✓ |
+| **OpenCode** | natively | `.agents/skills/` | ✓ |
+| Cline, Kiro, Zed, JetBrains, others | most do | copy `skills/` | ✓ |
 
-SESSION, CHECKLIST and HANDOFF are ordinary Markdown files. Any agent that can read a file can use them. Tool support changes quickly, so confirm which instruction file your agent actually loads.
+`npx ai-coding-harness-kit init` wires up Claude Code and the `.agents/skills` tools by default, and adds Windsurf or Gemini when it finds their folders. `--agents=all` wires up everything. **Per-tool setup, including every MCP config: [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).**
+
+SESSION, CHECKLIST and HANDOFF are ordinary Markdown files. Any agent that can read a file can use them.
 
 ## Reusable skills
 
@@ -152,11 +177,17 @@ npx ai-coding-harness-kit init [dir]      add the harness (safe: appends or skip
   --force                                    replace harness files; old copies go to .harness/backup/
   --dry-run                                  show what would happen
 
+npx ai-coding-harness-kit status [dir]    objective, next action, open issues, latest changes, git drift
+npx ai-coding-harness-kit log "<text>"    dated SESSION.md entry (--kind=change|finding|issue|verification --agent=Name)
+npx ai-coding-harness-kit next "<text>"   set SESSION.md › Next action
+
 npx ai-coding-harness-kit doctor [dir]    missing files, template placeholders, missing sections,
                                           commits made since SESSION.md was last updated
 
 npx ai-coding-harness-kit archive [dir]   move old SESSION.md entries to .harness/archive/,
                                           keeping objective, open issues and next action
+
+npx ai-coding-harness-kit mcp             start the MCP server (stdio)
 ```
 
 If you install it globally (`npm i -g ai-coding-harness-kit`), the short command is `harness-kit`. When `init` finds an existing `AGENTS.md`, it appends the workflow section and leaves the rest of your file alone. When it finds an existing `CLAUDE.md`, it appends one line, `@AGENTS.md`.
@@ -182,6 +213,12 @@ Run `npx ai-coding-harness-kit init`. Claude Code loads `CLAUDE.md`, which impor
 
 ### Does this work for Codex and OpenCode too?
 Yes. Both read `AGENTS.md` natively, and the skills install to `.agents/skills/`. The same files serve every agent, so you can switch tools in the middle of a project.
+
+### Does it work in Cursor, Windsurf and Google Antigravity?
+Yes. All three read `AGENTS.md` natively. `init` puts the skills where each one looks (`.agents/skills/`, or `.windsurf/skills/` for Windsurf), and the MCP server gives their agents tools to read and update the harness. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+
+### Is there an MCP server?
+Yes: `npx -y ai-coding-harness-kit mcp`. It provides 7 tools (`harness_status`, `harness_log`, `harness_set_next`, `harness_handoff`, `harness_init`, `harness_doctor`, `harness_archive`), the skills as prompts, and the templates as resources. It has no dependencies and reads your workspace root from the client.
 
 ### How do I use multiple AI coding agents on one project?
 Give each agent a separate task. Every agent logs its work to `SESSION.md` with its name, and uses `HANDOFF.md` when it passes work on. See the [parallel-agents prompt](prompts/resume-and-switch.md#several-agents-on-one-project-at-the-same-time).

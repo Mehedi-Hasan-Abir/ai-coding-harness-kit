@@ -1,7 +1,9 @@
 # Checklist
 
-<!-- What "done" means for the current deliverable. Each item has an outcome and a way
-     to confirm it. Creating a route or component does not complete an item by itself:
+<!-- Your deliverables list or task list: what "done" means right now.
+     When an agent plans work in its own to-do list, it copies a summarized version
+     here, so the plan survives the session and every other agent can see it.
+     Each item has an outcome and a way to confirm it. Creating a route or component does not complete an item by itself:
      tick it only with evidence that the behavior works.
 
      [ ] open   [x] done (add the evidence)   [~] blocked (add the reason) -->

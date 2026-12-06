@@ -1,0 +1,12 @@
+{
+  "name": "ai-coding-harness-kit",
+  "version": "0.1.0",
+  "description": "AI Coding Harness Kit: persistent AI coding context (AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md), reusable skills and cross-session continuity.",
+  "contextFileName": "GEMINI-EXTENSION.md",
+  "mcpServers": {
+    "harness": {
+      "command": "node",
+      "args": ["${extensionPath}${/}bin${/}cli.mjs", "mcp"]
+    }
+  }
+}

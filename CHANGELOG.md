@@ -10,3 +10,7 @@ First public release of the **AI Coding Harness Kit**: build once, remember ever
 - Claude Code plugin and marketplace manifest.
 - `install.sh` / `install.ps1` for setups without Node.js.
 - Prompts: MVP kickoff, resume, agent switching, parallel agents, verification.
+- MCP server (`npx ai-coding-harness-kit mcp`): `harness_status`, `harness_log`, `harness_set_next`, `harness_handoff`, `harness_init`, `harness_doctor`, `harness_archive`; skills as prompts; templates as resources.
+- CLI: `status`, `log`, `next`.
+- Integrations: Cursor, Windsurf, Google Antigravity, GitHub Copilot, Gemini CLI (extension), Codex, OpenCode, Claude Code. See `docs/INTEGRATIONS.md`.
+- MCP Registry metadata (`server.json`, `mcpName`).

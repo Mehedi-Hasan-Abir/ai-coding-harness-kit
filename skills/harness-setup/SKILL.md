@@ -21,7 +21,7 @@ Give the project a place to keep its work: four plain Markdown files at the repo
 3. **Fill AGENTS.md from evidence, not guesses.** Fill in the real commands (install, run, test, lint, build) from the manifests and CI. Write a short code map of the real folders and the boundaries between them. Keep the "Harness workflow" section. If AGENTS.md already existed, append that section rather than rewriting the file.
 4. **Wire up Claude Code.** If the project uses Claude Code, `CLAUDE.md` must contain a line `@AGENTS.md` so both tools share one set of instructions. Append it to an existing CLAUDE.md. Do not replace that file.
 5. **Seed SESSION.md.** Set "Current objective" from the user's request. Add a first dated entry under Changes, "Harness set up", and list any facts you inferred but could not confirm.
-6. **Seed CHECKLIST.md** only when a deliverable is known: each item gets an outcome and a way to confirm it.
+6. **Seed CHECKLIST.md.** It is the deliverables or task list. Once the work is planned, copy a summarized version of your task list into it: one line per item, each with an outcome and a way to confirm it.
 7. **Verify.** Run at least one command you wrote into AGENTS.md (for example the test command) and record the result under SESSION.md › Verification. If you could not run it, write "not run" and give the reason.
 
 ## Required SESSION.md sections

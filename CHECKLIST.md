@@ -17,3 +17,7 @@ AI Coding Harness Kit (ai-coding-harness-kit) v0.1.0 is public and installable i
 - [~] `npx ai-coding-harness-kit init` works from npm. Blocked: the author must run `npm login`.
 - [ ] Plugin installs from the marketplace in a clean Claude Code session (`/plugin marketplace add Mehedi-Hasan-Abir/ai-coding-harness-kit`).
 - [ ] Article (Towards AI and mhabir.dev) links to the repo.
+- [x] MCP server works over stdio: initialize, tools, prompts, resources, client roots. — `test/mcp.test.mjs` 3/3 (2026-12-06).
+- [ ] Listed in the official MCP Registry (`mcp-publisher validate` + `publish`, after npm).
+- [ ] Gemini CLI extension installs from GitHub (`gemini extensions install <repo>`).
+- [ ] One-click MCP installs work in Cursor and VS Code.

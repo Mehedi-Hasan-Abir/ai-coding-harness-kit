@@ -60,7 +60,7 @@ test("--agents and --dry-run", () => {
   const opencodeOnly = tmp();
   assert.equal(run(["init", opencodeOnly, "--agents=opencode"]).status, 0);
   assert.ok(has(opencodeOnly, ".agents/skills/harness-setup/SKILL.md"));
-  assert.notEqual(run(["init", tmp(), "--agents=cursor"]).status, 0);
+  assert.notEqual(run(["init", tmp(), "--agents=notepad"]).status, 0);
 });
 
 test("doctor fails on missing files and passes after init", () => {
@@ -117,4 +117,44 @@ test("help and version", () => {
   assert.match(run(["--help"]).stdout, /Usage/);
   assert.match(run(["-v"]).stdout, /^\d+\.\d+\.\d+/);
   assert.equal(run(["nope"]).status, 1);
+});
+
+test("--agents=all wires every tool; auto-detects Windsurf and Gemini", () => {
+  const all = tmp();
+  assert.equal(run(["init", all, "--agents=all"]).status, 0);
+  assert.match(read(all, "GEMINI.md"), /^@AGENTS\.md$/m);
+  assert.match(read(all, "CLAUDE.md"), /^@AGENTS\.md$/m);
+  for (const d of [".claude/skills", ".agents/skills", ".windsurf/skills"]) assert.ok(has(all, d, "harness-resume", "SKILL.md"), d);
+
+  const ws = tmp();
+  fs.mkdirSync(path.join(ws, ".windsurf"));
+  fs.writeFileSync(path.join(ws, "GEMINI.md"), "# Gemini rules\n");
+  const r = run(["init", ws]);
+  assert.match(r.stdout, /agents: claude, codex, windsurf, gemini/);
+  assert.ok(has(ws, ".windsurf/skills/harness-log/SKILL.md"));
+  assert.match(read(ws, "GEMINI.md"), /# Gemini rules\n\n@AGENTS\.md\n$/);
+});
+
+test("log, next and status work on SESSION.md", () => {
+  const dir = tmp();
+  run(["init", dir, "--no-skills"]);
+  assert.equal(run(["log", "First change", `--dir=${dir}`, "--agent=Cursor"]).status, 0);
+  assert.equal(run(["log", "Second change", `--dir=${dir}`]).status, 0);
+  assert.equal(run(["log", "Scans untested", "--kind=issue", `--dir=${dir}`]).status, 0);
+  assert.equal(run(["log", "Tried pdfplumber, fails on merged cells", "--kind=finding", `--dir=${dir}`]).status, 0);
+  assert.equal(run(["next", "Wire the save button", `--dir=${dir}`]).status, 0);
+  const s = read(dir, "SESSION.md");
+  assert.ok(s.indexOf("Second change") < s.indexOf("First change"), "changes are newest first");
+  assert.match(s, /- \d{4}-\d{2}-\d{2} · \*\*Cursor\*\* · First change/);
+  assert.doesNotMatch(s, /- \[ \] \.\.\./);
+  assert.match(s, /- \[ \] Scans untested \(\d{4}-\d{2}-\d{2}\)/);
+  assert.match(s, /## Next action\n\nWire the save button\n/);
+  for (const t of ["Current objective", "Changes", "Findings and decisions", "Issues and review list", "Verification", "Next action"])
+    assert.match(s, new RegExp(`^## ${t}$`, "m"));
+  const st = run(["status", dir]).stdout;
+  assert.match(st, /Wire the save button/);
+  assert.match(st, /Open or blocked issues \(1\)/);
+  assert.match(st, /Second change/);
+  assert.notEqual(run(["log", "x", "--kind=nope", `--dir=${dir}`]).status, 0);
+  assert.notEqual(run(["status", tmp()]).status, 0);
 });

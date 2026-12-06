@@ -1,7 +1,8 @@
 {
   "name": "ai-coding-harness-kit",
   "version": "0.1.0",
-  "description": "AI Coding Harness Kit: build once, remember everything, ship consistently. A portable toolkit for persistent AI coding context, reusable skills, project workflows and cross-session continuity for Claude Code, Codex and OpenCode (AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md).",
+  "mcpName": "io.github.Mehedi-Hasan-Abir/ai-coding-harness-kit",
+  "description": "AI Coding Harness Kit: build once, remember everything, ship consistently. Persistent AI coding context (AGENTS.md, SESSION.md, CHECKLIST.md, HANDOFF.md), reusable skills and an MCP server for Claude Code, Codex, Cursor, Windsurf, Antigravity, Copilot, Gemini CLI and OpenCode.",
   "type": "module",
   "bin": {
     "ai-coding-harness-kit": "bin/cli.mjs",
@@ -9,12 +10,13 @@
   },
   "files": [
     "bin",
+    "lib",
     "templates",
     "skills",
     "prompts"
   ],
   "scripts": {
-    "test": "node --test test/cli.test.mjs"
+    "test": "node --test test/cli.test.mjs test/mcp.test.mjs"
   },
   "engines": {
     "node": ">=18.17"
@@ -22,19 +24,23 @@
   "keywords": [
     "ai-coding",
     "ai-coding-harness",
-    "harness",
     "claude-code",
     "codex",
+    "cursor",
+    "windsurf",
+    "antigravity",
+    "github-copilot",
+    "gemini-cli",
     "opencode",
     "agents-md",
-    "claude-md",
+    "mcp",
+    "mcp-server",
     "ai-agents",
     "coding-agent",
     "agent-memory",
     "persistent-context",
     "context-engineering",
     "agent-skills",
-    "skills",
     "session-memory",
     "handoff",
     "developer-tools",

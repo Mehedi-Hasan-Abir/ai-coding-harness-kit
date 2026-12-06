@@ -39,6 +39,7 @@ Example for a service: API handlers → business logic → external services. Ha
 This project keeps its working state in four files. Every agent, in every session, follows this loop:
 
 1. **Start:** read `SESSION.md` (current objective, open issues, next action) and `CHECKLIST.md`. If `HANDOFF.md` was refreshed after the last SESSION entry, read it first.
+   **Plan:** `CHECKLIST.md` is the deliverables or task list. When you plan work, copy a summarized version of your task list into it, one line per item, with how it will be confirmed.
 2. **While working:** after each meaningful change or investigation, including dead ends, add a dated entry to `SESSION.md`: what changed, where, why, and how it was checked.
 3. **Done means evidence:** tick a `CHECKLIST.md` item only after a check confirms the behavior. Blocked items stay visible with their reason.
 4. **Before stopping:** update "Next action" in `SESSION.md`. If work remains, or another agent or person will continue, refresh `HANDOFF.md`.
