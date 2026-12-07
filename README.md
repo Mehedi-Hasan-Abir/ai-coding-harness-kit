@@ -85,6 +85,12 @@ gemini extensions install https://github.com/Mehedi-Hasan-Abir/ai-coding-harness
 /plugin install harness-kit@ai-coding-harness-kit
 ```
 
+**skills.sh (Codex, OpenCode, Cursor and other agents).** Installs the five skills only:
+
+```bash
+npx skills add Mehedi-Hasan-Abir/ai-coding-harness-kit
+```
+
 **No Node.js.** Adds only the four files and CLAUDE.md:
 
 ```bash
