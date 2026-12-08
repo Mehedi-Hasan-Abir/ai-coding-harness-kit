@@ -1,0 +1,24 @@
+{
+  "name": "ai-coding-harness-kit",
+  "displayName": "AI Coding Harness Kit",
+  "version": "0.1.0",
+  "description": "AI Coding Harness Kit: skills to set up, log, verify, hand off and resume work with AGENTS.md, SESSION.md, CHECKLIST.md and HANDOFF.md, for persistent context across sessions and agents.",
+  "author": {
+    "name": "Mehedi Hasan Abir",
+    "url": "https://mhabir.dev"
+  },
+  "homepage": "https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit",
+  "repository": "https://github.com/Mehedi-Hasan-Abir/ai-coding-harness-kit",
+  "license": "MIT",
+  "keywords": [
+    "ai-coding-harness",
+    "persistent-context",
+    "agents-md",
+    "session-memory",
+    "handoff",
+    "workflow",
+    "claude-code",
+    "codex",
+    "opencode"
+  ]
+}
